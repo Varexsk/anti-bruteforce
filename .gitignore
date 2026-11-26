@@ -1,0 +1,11 @@
+
+bin/
+
+.env
+
+logs/
+*.log
+coverage.out
+
+
+.idea/
