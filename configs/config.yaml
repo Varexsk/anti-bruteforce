@@ -14,4 +14,8 @@ database:
   sslMode: "disable"
 
 rateLimit:
+  login: 10
+  password: 100
+  ip: 1000
+  interval: "1m"
   cleanupInterval: "1m"

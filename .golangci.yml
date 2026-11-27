@@ -57,7 +57,7 @@ linters:
             - google.golang.org/grpc
             - google.golang.org/protobuf
             - github.com/jackc/pgx/v5
-            - gopkg.in/yaml.v3
+            - github.com/spf13/viper
         Test:
           files:
             - $test
