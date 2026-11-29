@@ -60,7 +60,7 @@ func (l *List) Contains(ip netip.Addr) bool {
 	return false
 }
 
-// Load заменяет содержимое списка целиком
+// Load заменяет содержимое списка целиком.
 func (l *List) Load(prefixes []netip.Prefix) {
 	m := make(map[netip.Prefix]struct{}, len(prefixes))
 	for _, p := range prefixes {
