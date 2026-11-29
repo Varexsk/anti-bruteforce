@@ -11,6 +11,7 @@ import (
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -32,11 +33,11 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type AntiBruteforceServiceClient interface {
 	Check(ctx context.Context, in *CheckRequest, opts ...grpc.CallOption) (*CheckResponse, error)
-	Reset(ctx context.Context, in *ResetRequest, opts ...grpc.CallOption) (*ResetResponse, error)
-	AddToBlacklist(ctx context.Context, in *AddToBlacklistRequest, opts ...grpc.CallOption) (*AddToBlacklistResponse, error)
-	RemoveFromBlacklist(ctx context.Context, in *RemoveFromBlacklistRequest, opts ...grpc.CallOption) (*RemoveFromBlacklistResponse, error)
-	AddToWhitelist(ctx context.Context, in *AddToWhitelistRequest, opts ...grpc.CallOption) (*AddToWhitelistResponse, error)
-	RemoveFromWhitelist(ctx context.Context, in *RemoveFromWhitelistRequest, opts ...grpc.CallOption) (*RemoveFromWhitelistResponse, error)
+	Reset(ctx context.Context, in *ResetRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	AddToBlacklist(ctx context.Context, in *AddToBlacklistRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	RemoveFromBlacklist(ctx context.Context, in *RemoveFromBlacklistRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	AddToWhitelist(ctx context.Context, in *AddToWhitelistRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	RemoveFromWhitelist(ctx context.Context, in *RemoveFromWhitelistRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
 
 type antiBruteforceServiceClient struct {
@@ -57,9 +58,9 @@ func (c *antiBruteforceServiceClient) Check(ctx context.Context, in *CheckReques
 	return out, nil
 }
 
-func (c *antiBruteforceServiceClient) Reset(ctx context.Context, in *ResetRequest, opts ...grpc.CallOption) (*ResetResponse, error) {
+func (c *antiBruteforceServiceClient) Reset(ctx context.Context, in *ResetRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ResetResponse)
+	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, AntiBruteforceService_Reset_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -67,9 +68,9 @@ func (c *antiBruteforceServiceClient) Reset(ctx context.Context, in *ResetReques
 	return out, nil
 }
 
-func (c *antiBruteforceServiceClient) AddToBlacklist(ctx context.Context, in *AddToBlacklistRequest, opts ...grpc.CallOption) (*AddToBlacklistResponse, error) {
+func (c *antiBruteforceServiceClient) AddToBlacklist(ctx context.Context, in *AddToBlacklistRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AddToBlacklistResponse)
+	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, AntiBruteforceService_AddToBlacklist_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -77,9 +78,9 @@ func (c *antiBruteforceServiceClient) AddToBlacklist(ctx context.Context, in *Ad
 	return out, nil
 }
 
-func (c *antiBruteforceServiceClient) RemoveFromBlacklist(ctx context.Context, in *RemoveFromBlacklistRequest, opts ...grpc.CallOption) (*RemoveFromBlacklistResponse, error) {
+func (c *antiBruteforceServiceClient) RemoveFromBlacklist(ctx context.Context, in *RemoveFromBlacklistRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RemoveFromBlacklistResponse)
+	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, AntiBruteforceService_RemoveFromBlacklist_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -87,9 +88,9 @@ func (c *antiBruteforceServiceClient) RemoveFromBlacklist(ctx context.Context, i
 	return out, nil
 }
 
-func (c *antiBruteforceServiceClient) AddToWhitelist(ctx context.Context, in *AddToWhitelistRequest, opts ...grpc.CallOption) (*AddToWhitelistResponse, error) {
+func (c *antiBruteforceServiceClient) AddToWhitelist(ctx context.Context, in *AddToWhitelistRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AddToWhitelistResponse)
+	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, AntiBruteforceService_AddToWhitelist_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -97,9 +98,9 @@ func (c *antiBruteforceServiceClient) AddToWhitelist(ctx context.Context, in *Ad
 	return out, nil
 }
 
-func (c *antiBruteforceServiceClient) RemoveFromWhitelist(ctx context.Context, in *RemoveFromWhitelistRequest, opts ...grpc.CallOption) (*RemoveFromWhitelistResponse, error) {
+func (c *antiBruteforceServiceClient) RemoveFromWhitelist(ctx context.Context, in *RemoveFromWhitelistRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RemoveFromWhitelistResponse)
+	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, AntiBruteforceService_RemoveFromWhitelist_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -112,11 +113,11 @@ func (c *antiBruteforceServiceClient) RemoveFromWhitelist(ctx context.Context, i
 // for forward compatibility.
 type AntiBruteforceServiceServer interface {
 	Check(context.Context, *CheckRequest) (*CheckResponse, error)
-	Reset(context.Context, *ResetRequest) (*ResetResponse, error)
-	AddToBlacklist(context.Context, *AddToBlacklistRequest) (*AddToBlacklistResponse, error)
-	RemoveFromBlacklist(context.Context, *RemoveFromBlacklistRequest) (*RemoveFromBlacklistResponse, error)
-	AddToWhitelist(context.Context, *AddToWhitelistRequest) (*AddToWhitelistResponse, error)
-	RemoveFromWhitelist(context.Context, *RemoveFromWhitelistRequest) (*RemoveFromWhitelistResponse, error)
+	Reset(context.Context, *ResetRequest) (*emptypb.Empty, error)
+	AddToBlacklist(context.Context, *AddToBlacklistRequest) (*emptypb.Empty, error)
+	RemoveFromBlacklist(context.Context, *RemoveFromBlacklistRequest) (*emptypb.Empty, error)
+	AddToWhitelist(context.Context, *AddToWhitelistRequest) (*emptypb.Empty, error)
+	RemoveFromWhitelist(context.Context, *RemoveFromWhitelistRequest) (*emptypb.Empty, error)
 	mustEmbedUnimplementedAntiBruteforceServiceServer()
 }
 
@@ -130,19 +131,19 @@ type UnimplementedAntiBruteforceServiceServer struct{}
 func (UnimplementedAntiBruteforceServiceServer) Check(context.Context, *CheckRequest) (*CheckResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Check not implemented")
 }
-func (UnimplementedAntiBruteforceServiceServer) Reset(context.Context, *ResetRequest) (*ResetResponse, error) {
+func (UnimplementedAntiBruteforceServiceServer) Reset(context.Context, *ResetRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method Reset not implemented")
 }
-func (UnimplementedAntiBruteforceServiceServer) AddToBlacklist(context.Context, *AddToBlacklistRequest) (*AddToBlacklistResponse, error) {
+func (UnimplementedAntiBruteforceServiceServer) AddToBlacklist(context.Context, *AddToBlacklistRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddToBlacklist not implemented")
 }
-func (UnimplementedAntiBruteforceServiceServer) RemoveFromBlacklist(context.Context, *RemoveFromBlacklistRequest) (*RemoveFromBlacklistResponse, error) {
+func (UnimplementedAntiBruteforceServiceServer) RemoveFromBlacklist(context.Context, *RemoveFromBlacklistRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method RemoveFromBlacklist not implemented")
 }
-func (UnimplementedAntiBruteforceServiceServer) AddToWhitelist(context.Context, *AddToWhitelistRequest) (*AddToWhitelistResponse, error) {
+func (UnimplementedAntiBruteforceServiceServer) AddToWhitelist(context.Context, *AddToWhitelistRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddToWhitelist not implemented")
 }
-func (UnimplementedAntiBruteforceServiceServer) RemoveFromWhitelist(context.Context, *RemoveFromWhitelistRequest) (*RemoveFromWhitelistResponse, error) {
+func (UnimplementedAntiBruteforceServiceServer) RemoveFromWhitelist(context.Context, *RemoveFromWhitelistRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method RemoveFromWhitelist not implemented")
 }
 func (UnimplementedAntiBruteforceServiceServer) mustEmbedUnimplementedAntiBruteforceServiceServer() {}

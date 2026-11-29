@@ -15,7 +15,9 @@ FROM alpine:3.22
 COPY --from=builder /out/anti-bruteforce /usr/local/bin/anti-bruteforce
 COPY configs/config.yaml /etc/anti-bruteforce/config.yaml
 
-USER nobody
+RUN adduser -D -H app
+USER app
+
 EXPOSE 50051
 
 ENTRYPOINT ["anti-bruteforce"]

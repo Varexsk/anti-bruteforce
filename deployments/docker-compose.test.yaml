@@ -1,0 +1,21 @@
+services:
+  postgres:
+    ports: !reset []
+
+  anti-bruteforce:
+    ports: !reset []
+    environment:
+      RATELIMIT_LOGIN: "3"
+      RATELIMIT_PASSWORD: "5"
+      RATELIMIT_IP: "10"
+      RATELIMIT_INTERVAL: "3s"
+
+  integration-tests:
+    build:
+      context: ..
+      dockerfile: build/integration/Dockerfile
+    environment:
+      ABF_ADDR: anti-bruteforce:50051
+    depends_on:
+      anti-bruteforce:
+        condition: service_started

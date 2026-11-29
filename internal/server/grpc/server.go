@@ -9,6 +9,7 @@ import (
 	"github.com/varexsk/anti-bruteforce/internal/server/grpc/pb"
 	"github.com/varexsk/anti-bruteforce/internal/storage"
 	"google.golang.org/grpc"
+	"google.golang.org/protobuf/types/known/emptypb"
 )
 
 // Application — бизнес-логика.
@@ -87,47 +88,47 @@ func (s *Server) Check(_ context.Context, req *pb.CheckRequest) (*pb.CheckRespon
 	return &pb.CheckResponse{Ok: ok}, nil
 }
 
-func (s *Server) Reset(_ context.Context, req *pb.ResetRequest) (*pb.ResetResponse, error) {
+func (s *Server) Reset(_ context.Context, req *pb.ResetRequest) (*emptypb.Empty, error) {
 	if err := s.app.Reset(req.GetLogin(), req.GetIp()); err != nil {
 		return nil, s.toStatus(err)
 	}
-	return &pb.ResetResponse{}, nil
+	return &emptypb.Empty{}, nil
 }
 
 func (s *Server) AddToBlacklist(
 	ctx context.Context, req *pb.AddToBlacklistRequest,
-) (*pb.AddToBlacklistResponse, error) {
+) (*emptypb.Empty, error) {
 	if err := s.addTo(ctx, storage.Black, req.GetSubnet()); err != nil {
 		return nil, err
 	}
-	return &pb.AddToBlacklistResponse{}, nil
+	return &emptypb.Empty{}, nil
 }
 
 func (s *Server) RemoveFromBlacklist(
 	ctx context.Context, req *pb.RemoveFromBlacklistRequest,
-) (*pb.RemoveFromBlacklistResponse, error) {
+) (*emptypb.Empty, error) {
 	if err := s.removeFrom(ctx, storage.Black, req.GetSubnet()); err != nil {
 		return nil, err
 	}
-	return &pb.RemoveFromBlacklistResponse{}, nil
+	return &emptypb.Empty{}, nil
 }
 
 func (s *Server) AddToWhitelist(
 	ctx context.Context, req *pb.AddToWhitelistRequest,
-) (*pb.AddToWhitelistResponse, error) {
+) (*emptypb.Empty, error) {
 	if err := s.addTo(ctx, storage.White, req.GetSubnet()); err != nil {
 		return nil, err
 	}
-	return &pb.AddToWhitelistResponse{}, nil
+	return &emptypb.Empty{}, nil
 }
 
 func (s *Server) RemoveFromWhitelist(
 	ctx context.Context, req *pb.RemoveFromWhitelistRequest,
-) (*pb.RemoveFromWhitelistResponse, error) {
+) (*emptypb.Empty, error) {
 	if err := s.removeFrom(ctx, storage.White, req.GetSubnet()); err != nil {
 		return nil, err
 	}
-	return &pb.RemoveFromWhitelistResponse{}, nil
+	return &emptypb.Empty{}, nil
 }
 
 func (s *Server) addTo(ctx context.Context, list storage.ListType, subnet string) error {

@@ -2,15 +2,17 @@ syntax = "proto3";
 
 package antibruteforce.v1;
 
+import "google/protobuf/empty.proto";
+
 option go_package = "github.com/varexsk/anti-bruteforce/internal/server/grpc/pb;pb";
 
 service AntiBruteforceService {
   rpc Check(CheckRequest) returns (CheckResponse);
-  rpc Reset(ResetRequest) returns (ResetResponse);
-  rpc AddToBlacklist(AddToBlacklistRequest) returns (AddToBlacklistResponse);
-  rpc RemoveFromBlacklist(RemoveFromBlacklistRequest) returns (RemoveFromBlacklistResponse);
-  rpc AddToWhitelist(AddToWhitelistRequest) returns (AddToWhitelistResponse);
-  rpc RemoveFromWhitelist(RemoveFromWhitelistRequest) returns (RemoveFromWhitelistResponse);
+  rpc Reset(ResetRequest) returns (google.protobuf.Empty);
+  rpc AddToBlacklist(AddToBlacklistRequest) returns (google.protobuf.Empty);
+  rpc RemoveFromBlacklist(RemoveFromBlacklistRequest) returns (google.protobuf.Empty);
+  rpc AddToWhitelist(AddToWhitelistRequest) returns (google.protobuf.Empty);
+  rpc RemoveFromWhitelist(RemoveFromWhitelistRequest) returns (google.protobuf.Empty);
 }
 
 message CheckRequest {
@@ -28,28 +30,18 @@ message ResetRequest {
   string ip = 2;
 }
 
-message ResetResponse {}
-
 message AddToBlacklistRequest {
   string subnet = 1;
 }
-
-message AddToBlacklistResponse {}
 
 message RemoveFromBlacklistRequest {
   string subnet = 1;
 }
 
-message RemoveFromBlacklistResponse {}
-
 message AddToWhitelistRequest {
   string subnet = 1;
 }
 
-message AddToWhitelistResponse {}
-
 message RemoveFromWhitelistRequest {
   string subnet = 1;
 }
-
-message RemoveFromWhitelistResponse {}

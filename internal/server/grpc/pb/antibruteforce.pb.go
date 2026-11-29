@@ -9,6 +9,7 @@ package pb
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -177,42 +178,6 @@ func (x *ResetRequest) GetIp() string {
 	return ""
 }
 
-type ResetResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ResetResponse) Reset() {
-	*x = ResetResponse{}
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ResetResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ResetResponse) ProtoMessage() {}
-
-func (x *ResetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ResetResponse.ProtoReflect.Descriptor instead.
-func (*ResetResponse) Descriptor() ([]byte, []int) {
-	return file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP(), []int{3}
-}
-
 type AddToBlacklistRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Subnet        string                 `protobuf:"bytes,1,opt,name=subnet,proto3" json:"subnet,omitempty"`
@@ -222,7 +187,7 @@ type AddToBlacklistRequest struct {
 
 func (x *AddToBlacklistRequest) Reset() {
 	*x = AddToBlacklistRequest{}
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[4]
+	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -234,7 +199,7 @@ func (x *AddToBlacklistRequest) String() string {
 func (*AddToBlacklistRequest) ProtoMessage() {}
 
 func (x *AddToBlacklistRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[4]
+	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -247,7 +212,7 @@ func (x *AddToBlacklistRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddToBlacklistRequest.ProtoReflect.Descriptor instead.
 func (*AddToBlacklistRequest) Descriptor() ([]byte, []int) {
-	return file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP(), []int{4}
+	return file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *AddToBlacklistRequest) GetSubnet() string {
@@ -255,42 +220,6 @@ func (x *AddToBlacklistRequest) GetSubnet() string {
 		return x.Subnet
 	}
 	return ""
-}
-
-type AddToBlacklistResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AddToBlacklistResponse) Reset() {
-	*x = AddToBlacklistResponse{}
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddToBlacklistResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddToBlacklistResponse) ProtoMessage() {}
-
-func (x *AddToBlacklistResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddToBlacklistResponse.ProtoReflect.Descriptor instead.
-func (*AddToBlacklistResponse) Descriptor() ([]byte, []int) {
-	return file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP(), []int{5}
 }
 
 type RemoveFromBlacklistRequest struct {
@@ -302,7 +231,7 @@ type RemoveFromBlacklistRequest struct {
 
 func (x *RemoveFromBlacklistRequest) Reset() {
 	*x = RemoveFromBlacklistRequest{}
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[6]
+	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -314,7 +243,7 @@ func (x *RemoveFromBlacklistRequest) String() string {
 func (*RemoveFromBlacklistRequest) ProtoMessage() {}
 
 func (x *RemoveFromBlacklistRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[6]
+	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -327,7 +256,7 @@ func (x *RemoveFromBlacklistRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveFromBlacklistRequest.ProtoReflect.Descriptor instead.
 func (*RemoveFromBlacklistRequest) Descriptor() ([]byte, []int) {
-	return file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP(), []int{6}
+	return file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *RemoveFromBlacklistRequest) GetSubnet() string {
@@ -335,42 +264,6 @@ func (x *RemoveFromBlacklistRequest) GetSubnet() string {
 		return x.Subnet
 	}
 	return ""
-}
-
-type RemoveFromBlacklistResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RemoveFromBlacklistResponse) Reset() {
-	*x = RemoveFromBlacklistResponse{}
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RemoveFromBlacklistResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RemoveFromBlacklistResponse) ProtoMessage() {}
-
-func (x *RemoveFromBlacklistResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RemoveFromBlacklistResponse.ProtoReflect.Descriptor instead.
-func (*RemoveFromBlacklistResponse) Descriptor() ([]byte, []int) {
-	return file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP(), []int{7}
 }
 
 type AddToWhitelistRequest struct {
@@ -382,7 +275,7 @@ type AddToWhitelistRequest struct {
 
 func (x *AddToWhitelistRequest) Reset() {
 	*x = AddToWhitelistRequest{}
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[8]
+	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -394,7 +287,7 @@ func (x *AddToWhitelistRequest) String() string {
 func (*AddToWhitelistRequest) ProtoMessage() {}
 
 func (x *AddToWhitelistRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[8]
+	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -407,7 +300,7 @@ func (x *AddToWhitelistRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddToWhitelistRequest.ProtoReflect.Descriptor instead.
 func (*AddToWhitelistRequest) Descriptor() ([]byte, []int) {
-	return file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP(), []int{8}
+	return file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *AddToWhitelistRequest) GetSubnet() string {
@@ -415,42 +308,6 @@ func (x *AddToWhitelistRequest) GetSubnet() string {
 		return x.Subnet
 	}
 	return ""
-}
-
-type AddToWhitelistResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AddToWhitelistResponse) Reset() {
-	*x = AddToWhitelistResponse{}
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddToWhitelistResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddToWhitelistResponse) ProtoMessage() {}
-
-func (x *AddToWhitelistResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddToWhitelistResponse.ProtoReflect.Descriptor instead.
-func (*AddToWhitelistResponse) Descriptor() ([]byte, []int) {
-	return file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP(), []int{9}
 }
 
 type RemoveFromWhitelistRequest struct {
@@ -462,7 +319,7 @@ type RemoveFromWhitelistRequest struct {
 
 func (x *RemoveFromWhitelistRequest) Reset() {
 	*x = RemoveFromWhitelistRequest{}
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[10]
+	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -474,7 +331,7 @@ func (x *RemoveFromWhitelistRequest) String() string {
 func (*RemoveFromWhitelistRequest) ProtoMessage() {}
 
 func (x *RemoveFromWhitelistRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[10]
+	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -487,7 +344,7 @@ func (x *RemoveFromWhitelistRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveFromWhitelistRequest.ProtoReflect.Descriptor instead.
 func (*RemoveFromWhitelistRequest) Descriptor() ([]byte, []int) {
-	return file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP(), []int{10}
+	return file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *RemoveFromWhitelistRequest) GetSubnet() string {
@@ -497,47 +354,11 @@ func (x *RemoveFromWhitelistRequest) GetSubnet() string {
 	return ""
 }
 
-type RemoveFromWhitelistResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RemoveFromWhitelistResponse) Reset() {
-	*x = RemoveFromWhitelistResponse{}
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RemoveFromWhitelistResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RemoveFromWhitelistResponse) ProtoMessage() {}
-
-func (x *RemoveFromWhitelistResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_antibruteforce_v1_antibruteforce_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RemoveFromWhitelistResponse.ProtoReflect.Descriptor instead.
-func (*RemoveFromWhitelistResponse) Descriptor() ([]byte, []int) {
-	return file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP(), []int{11}
-}
-
 var File_antibruteforce_v1_antibruteforce_proto protoreflect.FileDescriptor
 
 const file_antibruteforce_v1_antibruteforce_proto_rawDesc = "" +
 	"\n" +
-	"&antibruteforce/v1/antibruteforce.proto\x12\x11antibruteforce.v1\"P\n" +
+	"&antibruteforce/v1/antibruteforce.proto\x12\x11antibruteforce.v1\x1a\x1bgoogle/protobuf/empty.proto\"P\n" +
 	"\fCheckRequest\x12\x14\n" +
 	"\x05login\x18\x01 \x01(\tR\x05login\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\x12\x0e\n" +
@@ -546,27 +367,22 @@ const file_antibruteforce_v1_antibruteforce_proto_rawDesc = "" +
 	"\x02ok\x18\x01 \x01(\bR\x02ok\"4\n" +
 	"\fResetRequest\x12\x14\n" +
 	"\x05login\x18\x01 \x01(\tR\x05login\x12\x0e\n" +
-	"\x02ip\x18\x02 \x01(\tR\x02ip\"\x0f\n" +
-	"\rResetResponse\"/\n" +
+	"\x02ip\x18\x02 \x01(\tR\x02ip\"/\n" +
 	"\x15AddToBlacklistRequest\x12\x16\n" +
-	"\x06subnet\x18\x01 \x01(\tR\x06subnet\"\x18\n" +
-	"\x16AddToBlacklistResponse\"4\n" +
+	"\x06subnet\x18\x01 \x01(\tR\x06subnet\"4\n" +
 	"\x1aRemoveFromBlacklistRequest\x12\x16\n" +
-	"\x06subnet\x18\x01 \x01(\tR\x06subnet\"\x1d\n" +
-	"\x1bRemoveFromBlacklistResponse\"/\n" +
+	"\x06subnet\x18\x01 \x01(\tR\x06subnet\"/\n" +
 	"\x15AddToWhitelistRequest\x12\x16\n" +
-	"\x06subnet\x18\x01 \x01(\tR\x06subnet\"\x18\n" +
-	"\x16AddToWhitelistResponse\"4\n" +
+	"\x06subnet\x18\x01 \x01(\tR\x06subnet\"4\n" +
 	"\x1aRemoveFromWhitelistRequest\x12\x16\n" +
-	"\x06subnet\x18\x01 \x01(\tR\x06subnet\"\x1d\n" +
-	"\x1bRemoveFromWhitelistResponse2\xe9\x04\n" +
+	"\x06subnet\x18\x01 \x01(\tR\x06subnet2\x89\x04\n" +
 	"\x15AntiBruteforceService\x12J\n" +
-	"\x05Check\x12\x1f.antibruteforce.v1.CheckRequest\x1a .antibruteforce.v1.CheckResponse\x12J\n" +
-	"\x05Reset\x12\x1f.antibruteforce.v1.ResetRequest\x1a .antibruteforce.v1.ResetResponse\x12e\n" +
-	"\x0eAddToBlacklist\x12(.antibruteforce.v1.AddToBlacklistRequest\x1a).antibruteforce.v1.AddToBlacklistResponse\x12t\n" +
-	"\x13RemoveFromBlacklist\x12-.antibruteforce.v1.RemoveFromBlacklistRequest\x1a..antibruteforce.v1.RemoveFromBlacklistResponse\x12e\n" +
-	"\x0eAddToWhitelist\x12(.antibruteforce.v1.AddToWhitelistRequest\x1a).antibruteforce.v1.AddToWhitelistResponse\x12t\n" +
-	"\x13RemoveFromWhitelist\x12-.antibruteforce.v1.RemoveFromWhitelistRequest\x1a..antibruteforce.v1.RemoveFromWhitelistResponseB?Z=github.com/varexsk/anti-bruteforce/internal/server/grpc/pb;pbb\x06proto3"
+	"\x05Check\x12\x1f.antibruteforce.v1.CheckRequest\x1a .antibruteforce.v1.CheckResponse\x12@\n" +
+	"\x05Reset\x12\x1f.antibruteforce.v1.ResetRequest\x1a\x16.google.protobuf.Empty\x12R\n" +
+	"\x0eAddToBlacklist\x12(.antibruteforce.v1.AddToBlacklistRequest\x1a\x16.google.protobuf.Empty\x12\\\n" +
+	"\x13RemoveFromBlacklist\x12-.antibruteforce.v1.RemoveFromBlacklistRequest\x1a\x16.google.protobuf.Empty\x12R\n" +
+	"\x0eAddToWhitelist\x12(.antibruteforce.v1.AddToWhitelistRequest\x1a\x16.google.protobuf.Empty\x12\\\n" +
+	"\x13RemoveFromWhitelist\x12-.antibruteforce.v1.RemoveFromWhitelistRequest\x1a\x16.google.protobuf.EmptyB?Z=github.com/varexsk/anti-bruteforce/internal/server/grpc/pb;pbb\x06proto3"
 
 var (
 	file_antibruteforce_v1_antibruteforce_proto_rawDescOnce sync.Once
@@ -580,39 +396,35 @@ func file_antibruteforce_v1_antibruteforce_proto_rawDescGZIP() []byte {
 	return file_antibruteforce_v1_antibruteforce_proto_rawDescData
 }
 
-var file_antibruteforce_v1_antibruteforce_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_antibruteforce_v1_antibruteforce_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_antibruteforce_v1_antibruteforce_proto_goTypes = []any{
-	(*CheckRequest)(nil),                // 0: antibruteforce.v1.CheckRequest
-	(*CheckResponse)(nil),               // 1: antibruteforce.v1.CheckResponse
-	(*ResetRequest)(nil),                // 2: antibruteforce.v1.ResetRequest
-	(*ResetResponse)(nil),               // 3: antibruteforce.v1.ResetResponse
-	(*AddToBlacklistRequest)(nil),       // 4: antibruteforce.v1.AddToBlacklistRequest
-	(*AddToBlacklistResponse)(nil),      // 5: antibruteforce.v1.AddToBlacklistResponse
-	(*RemoveFromBlacklistRequest)(nil),  // 6: antibruteforce.v1.RemoveFromBlacklistRequest
-	(*RemoveFromBlacklistResponse)(nil), // 7: antibruteforce.v1.RemoveFromBlacklistResponse
-	(*AddToWhitelistRequest)(nil),       // 8: antibruteforce.v1.AddToWhitelistRequest
-	(*AddToWhitelistResponse)(nil),      // 9: antibruteforce.v1.AddToWhitelistResponse
-	(*RemoveFromWhitelistRequest)(nil),  // 10: antibruteforce.v1.RemoveFromWhitelistRequest
-	(*RemoveFromWhitelistResponse)(nil), // 11: antibruteforce.v1.RemoveFromWhitelistResponse
+	(*CheckRequest)(nil),               // 0: antibruteforce.v1.CheckRequest
+	(*CheckResponse)(nil),              // 1: antibruteforce.v1.CheckResponse
+	(*ResetRequest)(nil),               // 2: antibruteforce.v1.ResetRequest
+	(*AddToBlacklistRequest)(nil),      // 3: antibruteforce.v1.AddToBlacklistRequest
+	(*RemoveFromBlacklistRequest)(nil), // 4: antibruteforce.v1.RemoveFromBlacklistRequest
+	(*AddToWhitelistRequest)(nil),      // 5: antibruteforce.v1.AddToWhitelistRequest
+	(*RemoveFromWhitelistRequest)(nil), // 6: antibruteforce.v1.RemoveFromWhitelistRequest
+	(*emptypb.Empty)(nil),              // 7: google.protobuf.Empty
 }
 var file_antibruteforce_v1_antibruteforce_proto_depIdxs = []int32{
-	0,  // 0: antibruteforce.v1.AntiBruteforceService.Check:input_type -> antibruteforce.v1.CheckRequest
-	2,  // 1: antibruteforce.v1.AntiBruteforceService.Reset:input_type -> antibruteforce.v1.ResetRequest
-	4,  // 2: antibruteforce.v1.AntiBruteforceService.AddToBlacklist:input_type -> antibruteforce.v1.AddToBlacklistRequest
-	6,  // 3: antibruteforce.v1.AntiBruteforceService.RemoveFromBlacklist:input_type -> antibruteforce.v1.RemoveFromBlacklistRequest
-	8,  // 4: antibruteforce.v1.AntiBruteforceService.AddToWhitelist:input_type -> antibruteforce.v1.AddToWhitelistRequest
-	10, // 5: antibruteforce.v1.AntiBruteforceService.RemoveFromWhitelist:input_type -> antibruteforce.v1.RemoveFromWhitelistRequest
-	1,  // 6: antibruteforce.v1.AntiBruteforceService.Check:output_type -> antibruteforce.v1.CheckResponse
-	3,  // 7: antibruteforce.v1.AntiBruteforceService.Reset:output_type -> antibruteforce.v1.ResetResponse
-	5,  // 8: antibruteforce.v1.AntiBruteforceService.AddToBlacklist:output_type -> antibruteforce.v1.AddToBlacklistResponse
-	7,  // 9: antibruteforce.v1.AntiBruteforceService.RemoveFromBlacklist:output_type -> antibruteforce.v1.RemoveFromBlacklistResponse
-	9,  // 10: antibruteforce.v1.AntiBruteforceService.AddToWhitelist:output_type -> antibruteforce.v1.AddToWhitelistResponse
-	11, // 11: antibruteforce.v1.AntiBruteforceService.RemoveFromWhitelist:output_type -> antibruteforce.v1.RemoveFromWhitelistResponse
-	6,  // [6:12] is the sub-list for method output_type
-	0,  // [0:6] is the sub-list for method input_type
-	0,  // [0:0] is the sub-list for extension type_name
-	0,  // [0:0] is the sub-list for extension extendee
-	0,  // [0:0] is the sub-list for field type_name
+	0, // 0: antibruteforce.v1.AntiBruteforceService.Check:input_type -> antibruteforce.v1.CheckRequest
+	2, // 1: antibruteforce.v1.AntiBruteforceService.Reset:input_type -> antibruteforce.v1.ResetRequest
+	3, // 2: antibruteforce.v1.AntiBruteforceService.AddToBlacklist:input_type -> antibruteforce.v1.AddToBlacklistRequest
+	4, // 3: antibruteforce.v1.AntiBruteforceService.RemoveFromBlacklist:input_type -> antibruteforce.v1.RemoveFromBlacklistRequest
+	5, // 4: antibruteforce.v1.AntiBruteforceService.AddToWhitelist:input_type -> antibruteforce.v1.AddToWhitelistRequest
+	6, // 5: antibruteforce.v1.AntiBruteforceService.RemoveFromWhitelist:input_type -> antibruteforce.v1.RemoveFromWhitelistRequest
+	1, // 6: antibruteforce.v1.AntiBruteforceService.Check:output_type -> antibruteforce.v1.CheckResponse
+	7, // 7: antibruteforce.v1.AntiBruteforceService.Reset:output_type -> google.protobuf.Empty
+	7, // 8: antibruteforce.v1.AntiBruteforceService.AddToBlacklist:output_type -> google.protobuf.Empty
+	7, // 9: antibruteforce.v1.AntiBruteforceService.RemoveFromBlacklist:output_type -> google.protobuf.Empty
+	7, // 10: antibruteforce.v1.AntiBruteforceService.AddToWhitelist:output_type -> google.protobuf.Empty
+	7, // 11: antibruteforce.v1.AntiBruteforceService.RemoveFromWhitelist:output_type -> google.protobuf.Empty
+	6, // [6:12] is the sub-list for method output_type
+	0, // [0:6] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_antibruteforce_v1_antibruteforce_proto_init() }
@@ -626,7 +438,7 @@ func file_antibruteforce_v1_antibruteforce_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_antibruteforce_v1_antibruteforce_proto_rawDesc), len(file_antibruteforce_v1_antibruteforce_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

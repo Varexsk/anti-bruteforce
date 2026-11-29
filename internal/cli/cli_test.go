@@ -11,6 +11,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/emptypb"
 )
 
 const (
@@ -40,32 +41,32 @@ func (c *fakeClient) Check(_ context.Context, in *pb.CheckRequest, _ ...grpc.Cal
 	return &pb.CheckResponse{Ok: c.ok}, nil
 }
 
-func (c *fakeClient) Reset(_ context.Context, in *pb.ResetRequest, _ ...grpc.CallOption) (*pb.ResetResponse, error) {
-	return &pb.ResetResponse{}, c.record("Reset", in)
+func (c *fakeClient) Reset(_ context.Context, in *pb.ResetRequest, _ ...grpc.CallOption) (*emptypb.Empty, error) {
+	return &emptypb.Empty{}, c.record("Reset", in)
 }
 
 func (c *fakeClient) AddToBlacklist(
 	_ context.Context, in *pb.AddToBlacklistRequest, _ ...grpc.CallOption,
-) (*pb.AddToBlacklistResponse, error) {
-	return &pb.AddToBlacklistResponse{}, c.record("AddToBlacklist", in)
+) (*emptypb.Empty, error) {
+	return &emptypb.Empty{}, c.record("AddToBlacklist", in)
 }
 
 func (c *fakeClient) RemoveFromBlacklist(
 	_ context.Context, in *pb.RemoveFromBlacklistRequest, _ ...grpc.CallOption,
-) (*pb.RemoveFromBlacklistResponse, error) {
-	return &pb.RemoveFromBlacklistResponse{}, c.record("RemoveFromBlacklist", in)
+) (*emptypb.Empty, error) {
+	return &emptypb.Empty{}, c.record("RemoveFromBlacklist", in)
 }
 
 func (c *fakeClient) AddToWhitelist(
 	_ context.Context, in *pb.AddToWhitelistRequest, _ ...grpc.CallOption,
-) (*pb.AddToWhitelistResponse, error) {
-	return &pb.AddToWhitelistResponse{}, c.record("AddToWhitelist", in)
+) (*emptypb.Empty, error) {
+	return &emptypb.Empty{}, c.record("AddToWhitelist", in)
 }
 
 func (c *fakeClient) RemoveFromWhitelist(
 	_ context.Context, in *pb.RemoveFromWhitelistRequest, _ ...grpc.CallOption,
-) (*pb.RemoveFromWhitelistResponse, error) {
-	return &pb.RemoveFromWhitelistResponse{}, c.record("RemoveFromWhitelist", in)
+) (*emptypb.Empty, error) {
+	return &emptypb.Empty{}, c.record("RemoveFromWhitelist", in)
 }
 
 func run(t *testing.T, c *fakeClient, args ...string) (string, error) {

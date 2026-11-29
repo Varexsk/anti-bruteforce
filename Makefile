@@ -46,8 +46,16 @@ logs: .env
 test:
 	go test -race -count 100 ./...
 
-test-integration:
-	go test -tags integration -count 1 ./tests/integration/...
+COMPOSE_TEST := docker compose -p anti-bruteforce-test -f deployments/docker-compose.yaml \
+	-f deployments/docker-compose.test.yaml --env-file .env
+
+test-integration: .env
+	$(COMPOSE_TEST) build
+	$(COMPOSE_TEST) run --rm -T integration-tests; \
+	code=$$?; \
+	if [ $$code -ne 0 ]; then $(COMPOSE_TEST) logs anti-bruteforce; fi; \
+	$(COMPOSE_TEST) down -v --remove-orphans; \
+	exit $$code
 
 test-db:
 	TEST_DSN="$(DB_DSN)" go test -race -count 1 ./internal/storage/...
