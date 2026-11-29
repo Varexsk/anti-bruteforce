@@ -33,6 +33,10 @@ run: .env
 db-up: .env
 	$(COMPOSE) up -d --build postgres migrate
 
+run-local: build .env
+	POSTGRES_PASSWORD=$(POSTGRES_PASSWORD) POSTGRES_PORT=$(POSTGRES_EXPOSE_PORT) \
+		$(BIN) -config ./configs/config.yaml
+
 down: .env
 	$(COMPOSE) down
 
@@ -60,4 +64,4 @@ generate:
 clean:
 	rm -rf $(BIN_DIR)
 
-.PHONY: build version build-img run db-up down logs test test-integration test-db lint generate clean
+.PHONY: build version build-img run db-up down logs test test-integration test-db lint generate clean run-local
