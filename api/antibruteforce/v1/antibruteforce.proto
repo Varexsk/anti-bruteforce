@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package antibruteforce.v1;
+
+option go_package = "github.com/varexsk/anti-bruteforce/internal/server/grpc/pb;pb";
+
+service AntiBruteforceService {
+  rpc Check(CheckRequest) returns (CheckResponse);
+  rpc Reset(ResetRequest) returns (ResetResponse);
+  rpc AddToBlacklist(AddToBlacklistRequest) returns (AddToBlacklistResponse);
+  rpc RemoveFromBlacklist(RemoveFromBlacklistRequest) returns (RemoveFromBlacklistResponse);
+  rpc AddToWhitelist(AddToWhitelistRequest) returns (AddToWhitelistResponse);
+  rpc RemoveFromWhitelist(RemoveFromWhitelistRequest) returns (RemoveFromWhitelistResponse);
+}
+
+message CheckRequest {
+  string login = 1;
+  string password = 2;
+  string ip = 3;
+}
+
+message CheckResponse {
+  bool ok = 1;
+}
+
+message ResetRequest {
+  string login = 1;
+  string ip = 2;
+}
+
+message ResetResponse {}
+
+message AddToBlacklistRequest {
+  string subnet = 1;
+}
+
+message AddToBlacklistResponse {}
+
+message RemoveFromBlacklistRequest {
+  string subnet = 1;
+}
+
+message RemoveFromBlacklistResponse {}
+
+message AddToWhitelistRequest {
+  string subnet = 1;
+}
+
+message AddToWhitelistResponse {}
+
+message RemoveFromWhitelistRequest {
+  string subnet = 1;
+}
+
+message RemoveFromWhitelistResponse {}
